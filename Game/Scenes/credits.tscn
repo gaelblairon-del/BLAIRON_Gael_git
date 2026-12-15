@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://dtb5tc1ejjm7w"]
+
+[ext_resource type="Script" uid="uid://cy3et8m1hx4ke" path="res://Game/Scripts/credits.gd" id="1_xv1lr"]
+[ext_resource type="PackedScene" uid="uid://iyk4uiij1iiw" path="res://Game/Scenes/back_to_menu.tscn" id="2_4ofmn"]
+
+[node name="Credits" type="Control" unique_id=206202581]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_xv1lr")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1052544469]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TitleLabel" type="Label" parent="VBoxContainer" unique_id=206895579]
+layout_mode = 2
+text = "Crédits"
+
+[node name="CreditsText" type="RichTextLabel" parent="VBoxContainer" unique_id=1672217743]
+layout_mode = 2
+bbcode_enabled = true
+text = "[b]Réalisation[/b]
+Gaël Blairon
+
+[b]Tutoriel suivi (jeu 1)[/b]
+« How to make a Video Game - Godot Beginner Tutorial » — Brackeys (2024)
+[url=https://www.youtube.com/watch?v=LOhfqjmasi0]Voir la vidéo[/url]
+
+[b]Graphismes[/b]
+Brackeys Platformer Bundle — Brackeys
+[url=https://brackeysgames.itch.io/brackeys-platformer-bundle]Page itch.io[/url]
+
+[b]Musique et sons[/b]
+NOM — AUTEUR — LICENCE
+
+[b]Moteur[/b]
+Réalisé avec Godot Engine
+[url=https://godotengine.org/license]Licence de Godot (MIT)[/url]"
+
+[node name="BackToMenu" parent="." unique_id=13132127 instance=ExtResource("2_4ofmn")]

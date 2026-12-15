@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://iyk4uiij1iiw"]
+
+[ext_resource type="Script" uid="uid://dygvf34loqe7n" path="res://Game/Scripts/back_to_menu.gd" id="1_352q3"]
+
+[node name="BackToMenu" type="CanvasLayer" unique_id=13132127]
+script = ExtResource("1_352q3")
+
+[node name="MenuButton" type="Button" parent="." unique_id=225517367]
+offset_right = 8.0
+offset_bottom = 8.0
+text = "Menu"
