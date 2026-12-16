@@ -240,13 +240,14 @@ radius = 4.5
 height = 24.0
 
 [node name="Player" type="CharacterBody2D" unique_id=1210883818]
+collision_layer = 2
 script = ExtResource("1_35b1r")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=655632528]
 position = Vector2(0, -19)
 sprite_frames = SubResource("SpriteFrames_x1jp1")
 animation = &"jump"
-frame_progress = 0.87122214
+frame_progress = 0.79332733
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1237662357]
 position = Vector2(0, -13)

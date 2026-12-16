@@ -11,7 +11,7 @@ func _on_tuto_pressed() -> void:
 	get_tree().change_scene_to_file("res://Tuto/Scenes/game.tscn")
 
 func _on_devoir_pressed() -> void:
-	get_tree().change_scene_to_file("res://Devoir/main.tscn")
+	get_tree().change_scene_to_file("res://Game/Scenes/exam.tscn")
 
 func _on_notion_pressed() -> void:
 	OS.shell_open(NOTION_URL)   # ouvre le lien dans le navigateur

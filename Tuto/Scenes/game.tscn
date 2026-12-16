@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://b6242xullcu3f" path="res://Tuto/Scenes/coin.tscn" id="4_3dryh"]
 [ext_resource type="PackedScene" uid="uid://1rlt4d8vbty1" path="res://Tuto/Scenes/kill_zone.tscn" id="5_wowpa"]
 [ext_resource type="PackedScene" uid="uid://cx6sjtye8sc7c" path="res://Tuto/Scenes/slime.tscn" id="6_i6g32"]
+[ext_resource type="PackedScene" uid="uid://iyk4uiij1iiw" path="res://Game/Scenes/back_to_menu.tscn" id="10_lhc78"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wrm1d"]
 texture = ExtResource("2_qxrlw")
@@ -315,3 +316,5 @@ position = Vector2(48, 5)
 
 [node name="Slime" parent="." unique_id=1572402255 instance=ExtResource("6_i6g32")]
 position = Vector2(552, 80)
+
+[node name="BackToMenu" parent="." unique_id=13132127 instance=ExtResource("10_lhc78")]
