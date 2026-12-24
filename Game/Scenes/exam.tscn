@@ -1,5 +1,6 @@
 [gd_scene format=4 uid="uid://mp4won0ai2b5"]
 
+[ext_resource type="Script" uid="uid://bqtiee5lmjemc" path="res://Game/Scripts/exam.gd" id="1_1c5gx"]
 [ext_resource type="Texture2D" uid="uid://bq7qapuku1k7q" path="res://Game/Assets/Platform_Tileset/BG/sky.png" id="1_kilc7"]
 [ext_resource type="PackedScene" uid="uid://cpn5maj0p8vok" path="res://Game/Scenes/player.tscn" id="1_slreh"]
 [ext_resource type="Texture2D" uid="uid://bc8fbsnghakb4" path="res://Game/Assets/Platform_Tileset/Platformer Tiles.png" id="2_gcdk4"]
@@ -383,7 +384,22 @@ custom_data_layer_0/name = ""
 custom_data_layer_0/type = 0
 sources/0 = SubResource("TileSetAtlasSource_p27oo")
 
+[sub_resource type="GDScript" id="GDScript_hi3t2"]
+script/source = "extends CanvasLayer
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+"
+
 [node name="Exam" type="Node2D" unique_id=2040012546]
+script = ExtResource("1_1c5gx")
 
 [node name="background" type="Node2D" parent="." unique_id=22202272]
 z_index = -10
@@ -428,3 +444,22 @@ zoom = Vector2(3, 3)
 
 [node name="Enemy" parent="." unique_id=973662495 instance=ExtResource("5_v56w7")]
 position = Vector2(252, 0)
+
+[node name="GameOverUI" type="CanvasLayer" parent="." unique_id=2032082511]
+process_mode = 3
+layer = 10
+offset = Vector2(100, 50)
+transform = Transform2D(1, 0, 0, 1, 100, 50)
+script = SubResource("GDScript_hi3t2")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="GameOverUI" unique_id=938336548]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Label" type="Label" parent="GameOverUI/VBoxContainer" unique_id=1895614235]
+layout_mode = 2
+text = "GAME OVER"
+
+[node name="ReplayButton" type="Button" parent="GameOverUI/VBoxContainer" unique_id=1921720039]
+layout_mode = 2
+text = "Rejouer"

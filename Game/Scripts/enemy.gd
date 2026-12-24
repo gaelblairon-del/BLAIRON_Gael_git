@@ -5,6 +5,7 @@ signal died   # servira au compteur de monstres tués
 
 @export var max_health := 1
 @export var speed := 0.0
+@export var contact_damage := 1
 
 var health: int
 var is_dead := false
@@ -31,6 +32,10 @@ func _physics_process(delta: float) -> void:
 			sprite.scale.x = -1 if direction > 0 else 1
 		if sprite.animation != "hurt" or not sprite.is_playing():
 			sprite.play("run")
+	if not is_dead:
+		for body in $DamageArea.get_overlapping_bodies():
+			if body.has_method("take_damage"):
+				body.take_damage(contact_damage)
 
 	move_and_slide()
 
@@ -51,3 +56,4 @@ func die() -> void:
 	$CollisionShape2D.set_deferred("disabled", true)  # l'épée ne le touche plus
 	sprite.play("death")
 	anim_player.play("death")  # appelle queue_free() à la fin
+	$DamageArea.set_deferred("monitoring", false)
