@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://b7rq2hs5u4paa"]
+
+[ext_resource type="Script" uid="uid://dfbsq0e58nl0g" path="res://Game/Scripts/enemy_spawner.gd" id="1_qjs82"]
+[ext_resource type="PackedScene" uid="uid://b4mhan83b02ad" path="res://Game/Scenes/enemy.tscn" id="2_5d1uw"]
+
+[node name="EnemySpawner" type="Node2D" unique_id=394368632]
+script = ExtResource("1_qjs82")
+enemy_scene = ExtResource("2_5d1uw")
+
+[node name="Timer" type="Timer" parent="." unique_id=565133480]
+
+[node name="LeftEdge" type="Marker2D" parent="." unique_id=1648254770]
+position = Vector2(13, -16)
+
+[node name="GroundStart" type="Marker2D" parent="." unique_id=705229949]
+position = Vector2(1, -1)
+
+[node name="GroundEnd" type="Marker2D" parent="." unique_id=227915860]
+position = Vector2(326, -1)

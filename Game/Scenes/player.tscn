@@ -356,7 +356,7 @@ tracks/1/keys = {
 
 [sub_resource type="Animation" id="Animation_kpmtn"]
 resource_name = "hurt"
-length = 0.3
+length = 0.5
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -364,10 +364,10 @@ tracks/0/path = NodePath("AnimatedSprite2D:modulate")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.26666668),
-"transitions": PackedFloat32Array(1, 1),
+"times": PackedFloat32Array(0, 0.26666668, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [Color(1, 1, 1, 1), Color(1, 0.30429262, 0.32667804, 1)]
+"values": [Color(1, 1, 1, 1), Color(1, 0.38133252, 0.35894638, 1), Color(1, 1, 1, 1)]
 }
 tracks/1/type = "method"
 tracks/1/imported = false
@@ -396,7 +396,7 @@ radius = 6.0
 height = 24.0
 
 [node name="Player" type="CharacterBody2D" unique_id=1210883818 groups=["player"]]
-collision_layer = 6
+collision_layer = 2
 script = ExtResource("1_35b1r")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=655632528]
@@ -405,8 +405,8 @@ sprite_frames = SubResource("SpriteFrames_x1jp1")
 animation = &"hurt"
 
 [node name="Hitbox" type="Area2D" parent="." unique_id=316029777]
-collision_layer = 2
-collision_mask = 15
+collision_layer = 0
+collision_mask = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1325184314]
 position = Vector2(8, -21.5)

@@ -4,7 +4,7 @@ extends CharacterBody2D
 signal died   # servira au compteur de monstres tués
 
 @export var max_health := 1
-@export var speed := 0.0
+@export var speed := 20.0
 @export var contact_damage := 1
 
 var health: int
