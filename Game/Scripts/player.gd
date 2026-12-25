@@ -4,13 +4,15 @@ signal health_changed(current: int, max_health: int)
 signal died
 
 const SPEED := 130.0
-const JUMP_VELOCITY := -300.0
+const JUMP_VELOCITY := -300.0       # saut de combat : ne change jamais
 
 @export var damage := 1
 @export var max_health := 3
 @export var invincibility_time := 1.0
 
 var health: int
+var level_jump_velocity := 0.0      # saut de palier : calculé à chaque niveau gagné
+var can_level_jump := false
 var is_attacking := false
 var is_hurt := false
 var is_invincible := false
@@ -26,19 +28,22 @@ func _ready() -> void:
 	health_changed.emit.call_deferred(health, max_health)
 
 func _physics_process(delta: float) -> void:
-	# Gravité
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 
-	# Mort : plus aucun contrôle
 	if is_dead:
 		velocity.x = 0
 		move_and_slide()
 		return
 
-	# Saut
+	# Saut de combat
 	if Input.is_action_just_pressed("jump") and is_on_floor():
 		velocity.y = JUMP_VELOCITY
+
+	# Saut de palier (une seule fois par niveau gagné)
+	if Input.is_action_just_pressed("level_jump") and can_level_jump and is_on_floor():
+		velocity.y = level_jump_velocity
+		can_level_jump = false
 
 	# Attaque
 	if Input.is_action_just_pressed("attack") and not is_attacking and not is_hurt:
@@ -58,7 +63,7 @@ func _physics_process(delta: float) -> void:
 		sprite.flip_h = direction < 0
 		hitbox.scale.x = -1 if direction < 0 else 1
 
-	# Animations (attaque et blessure prioritaires)
+	# Animations
 	if not is_attacking and not is_hurt:
 		if is_on_floor():
 			sprite.play("idle" if direction == 0 else "run")
@@ -77,6 +82,8 @@ func end_attack() -> void:   # appelée par l'AnimationPlayer
 	is_attacking = false
 
 func _on_hitbox_body_entered(body: Node2D) -> void:
+	if body == self:
+		return
 	if body.has_method("take_damage"):
 		body.take_damage(damage)
 
@@ -85,7 +92,6 @@ func take_damage(amount: int) -> void:
 	if is_dead or is_invincible:
 		return
 	health -= amount
-	print("PV du joueur : ", health)   # test, à retirer plus tard
 	health_changed.emit(health, max_health)
 	if health <= 0:
 		die()
@@ -95,10 +101,10 @@ func take_damage(amount: int) -> void:
 func hurt() -> void:
 	is_hurt = true
 	is_invincible = true
-	is_attacking = false   # un coup reçu interrompt l'attaque
+	is_attacking = false
 	$Hitbox/CollisionShape2D.set_deferred("disabled", true)
 	sprite.play("hurt")
-	anim_player.play("hurt")   # clignote en rouge, appelle end_hurt()
+	anim_player.play("hurt")
 	await get_tree().create_timer(invincibility_time).timeout
 	is_invincible = false
 
