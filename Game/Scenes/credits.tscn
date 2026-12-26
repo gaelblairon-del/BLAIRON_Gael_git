@@ -8,36 +8,48 @@ layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
+offset_transform_enabled = true
 script = ExtResource("1_xv1lr")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1052544469]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.62
+anchor_top = 1.0
+anchor_right = 14.85
+anchor_bottom = 25.0
+offset_left = -1.0
+offset_top = -1.0000305
+offset_right = -1.0
+offset_bottom = 18.99997
 
 [node name="TitleLabel" type="Label" parent="VBoxContainer" unique_id=206895579]
 layout_mode = 2
 text = "Crédits"
 
 [node name="CreditsText" type="RichTextLabel" parent="VBoxContainer" unique_id=1672217743]
+custom_minimum_size = Vector2(600, 0)
 layout_mode = 2
 bbcode_enabled = true
-text = "[b]Réalisation[/b]
+text = "[center][b]Réalisation[/b]
 Gaël Blairon
 
-[b]Tutoriel suivi (jeu 1)[/b]
-« How to make a Video Game - Godot Beginner Tutorial » — Brackeys (2024)
-[url=https://www.youtube.com/watch?v=LOhfqjmasi0]Voir la vidéo[/url]
+[b]Jeu 1 — Tutoriel Brackeys[/b]
+Tutoriel, graphismes, musique et sons : Brackeys
+« How to make a Video Game - Godot Beginner Tutorial » (2024)
+[url=https://www.youtube.com/watch?v=LOhfqjmasi0]Voir la vidéo[/url] · [url=https://brackeysgames.itch.io/brackeys-platformer-bundle]Brackeys Platformer Bundle[/url]
 
-[b]Graphismes[/b]
-Brackeys Platformer Bundle — Brackeys
-[url=https://brackeysgames.itch.io/brackeys-platformer-bundle]Page itch.io[/url]
-
-[b]Musique et sons[/b]
-NOM — AUTEUR — LICENCE
+[b]Jeu d'examen — Graphismes[/b]
+Personnage : Animated Pixel Adventurer — rvros
+[url=https://rvros.itch.io/animated-pixel-hero]Page itch.io[/url]
+Monstres : Pixel Monster Pack 1 — rvros (CC0)
+[url=https://rvros.itch.io/pixel-monsters]Page itch.io[/url]
+Décor : Pixel Art Platformer Tileset — rvros (CC0)
+[url=https://rvros.itch.io/pixel-platformer-tiles]Page itch.io[/url]
 
 [b]Moteur[/b]
 Réalisé avec Godot Engine
-[url=https://godotengine.org/license]Licence de Godot (MIT)[/url]"
+[url=https://godotengine.org/license]Licence de Godot (MIT)[/url][/center]"
+fit_content = true
 
 [node name="BackToMenu" parent="." unique_id=13132127 instance=ExtResource("2_4ofmn")]
