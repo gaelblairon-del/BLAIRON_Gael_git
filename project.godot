@@ -11,6 +11,7 @@ config_version=5
 [application]
 
 config/name="BLAIRON_Gael_project"
+config/version="0.1"
 run/main_scene="uid://c84gaat1bakbl"
 config/features=PackedStringArray("4.8", "Forward Plus")
 config/icon="res://icon.svg"
