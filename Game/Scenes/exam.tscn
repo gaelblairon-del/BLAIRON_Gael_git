@@ -5,7 +5,6 @@
 [ext_resource type="PackedScene" uid="uid://cpn5maj0p8vok" path="res://Game/Scenes/player.tscn" id="1_slreh"]
 [ext_resource type="PackedScene" uid="uid://dbes124akqj6r" path="res://Game/Scenes/palier.tscn" id="2_3n6b3"]
 [ext_resource type="PackedScene" uid="uid://iyk4uiij1iiw" path="res://Game/Scenes/back_to_menu.tscn" id="3_k23in"]
-[ext_resource type="PackedScene" uid="uid://b4mhan83b02ad" path="res://Game/Scenes/enemy.tscn" id="5_v56w7"]
 [ext_resource type="PackedScene" uid="uid://b7rq2hs5u4paa" path="res://Game/Scenes/enemy_spawner.tscn" id="7_hi3t2"]
 
 [sub_resource type="GDScript" id="GDScript_hi3t2"]
@@ -45,9 +44,6 @@ zoom = Vector2(3, 3)
 offset = Vector2(10, 10)
 transform = Transform2D(1, 0, 0, 1, 10, 10)
 
-[node name="Enemy" parent="." unique_id=973662495 instance=ExtResource("5_v56w7")]
-position = Vector2(252, 0)
-
 [node name="GameOverUI" type="CanvasLayer" parent="." unique_id=2032082511]
 process_mode = 3
 layer = 10
@@ -79,5 +75,29 @@ position = Vector2(-110, 2)
 position = Vector2(94, 1)
 
 [node name="Paliers" type="Node2D" parent="." unique_id=1878854392]
+
+[node name="DifficultyMenu" type="CanvasLayer" parent="." unique_id=1900901898]
+process_mode = 3
+offset = Vector2(250, 100)
+transform = Transform2D(1, 0, 0, 1, 250, 100)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="DifficultyMenu" unique_id=1462057036]
+offset_right = 67.0
+offset_bottom = 128.0
+
+[node name="Label" type="Label" parent="DifficultyMenu/VBoxContainer" unique_id=686652844]
+layout_mode = 2
+
+[node name="FacileButton" type="Button" parent="DifficultyMenu/VBoxContainer" unique_id=988068601]
+layout_mode = 2
+text = "Facile"
+
+[node name="MoyenButton" type="Button" parent="DifficultyMenu/VBoxContainer" unique_id=182298789]
+layout_mode = 2
+text = "Moyen"
+
+[node name="DifficileButton" type="Button" parent="DifficultyMenu/VBoxContainer" unique_id=1367445407]
+layout_mode = 2
+text = "Difficile"
 
 [editable path="EnemySpawner"]

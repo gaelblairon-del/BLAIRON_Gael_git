@@ -17,14 +17,42 @@ var leveled_up := false
 @onready var player = $Player
 @onready var game_over_ui: CanvasLayer = $GameOverUI
 @onready var spawner: EnemySpawner = $EnemySpawner
+@onready var difficulty_menu: CanvasLayer = $DifficultyMenu
+
+enum Difficulty { FACILE, MOYEN, DIFFICILE }
 
 func _ready() -> void:
 	generate_paliers()
-
 	game_over_ui.visible = false
 	player.died.connect(_on_player_died)
 	$GameOverUI/VBoxContainer/ReplayButton.pressed.connect(_on_replay_pressed)
 	spawner.enemy_killed.connect(_on_enemy_killed)
+	$DifficultyMenu/VBoxContainer/FacileButton.pressed.connect(_start_game.bind(Difficulty.FACILE))
+	$DifficultyMenu/VBoxContainer/MoyenButton.pressed.connect(_start_game.bind(Difficulty.MOYEN))
+	$DifficultyMenu/VBoxContainer/DifficileButton.pressed.connect(_start_game.bind(Difficulty.DIFFICILE))
+	difficulty_menu.visible = true
+	get_tree().paused = true
+	
+func _start_game(difficulty: Difficulty) -> void:
+	apply_difficulty(difficulty)
+	difficulty_menu.visible = false
+	get_tree().paused = false
+	start_palier(0)
+
+func apply_difficulty(difficulty: Difficulty) -> void:
+	match difficulty:
+		Difficulty.FACILE:
+			base_kill_goal = 3
+			base_max_alive = 2
+			spawner.enemy_health = 1
+		Difficulty.MOYEN:
+			base_kill_goal = 4
+			base_max_alive = 3
+			spawner.enemy_health = 2
+		Difficulty.DIFFICILE:
+			base_kill_goal = 5
+			base_max_alive = 4
+			spawner.enemy_health = 3
 
 	for i in paliers.size():
 		paliers[i].get_node("EnterZone").body_entered.connect(_on_enter_zone.bind(i))
